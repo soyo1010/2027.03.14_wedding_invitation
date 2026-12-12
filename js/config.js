@@ -27,7 +27,8 @@ window.WEDDING = {
   transport: [
     { label: "지하철", lines: ["1·2호선 신도림역 1번 출구 도보 10분", "1호선 구로역 3번 출구 도보 5분"] },
     { label: "버스", lines: ["160, 503, 600, 660번", "신도림동·구로역 하차"] },
-    { label: "셔틀버스", lines: ["신도림역 1번 출구 맞은편 (안내요원 배치)"] },
+    { label: "셔틀버스", lines: ["신도림역 1번 출구 맞은편 (안내요원 배치)"],
+      link: { text: "셔틀 타는 곳 영상 보기 ▸", url: "https://youtu.be/I5oNxPbXw3I?si=aSiTwfQmpM-HXTe4" } },
     { label: "주차", lines: ["더링크호텔 지하 주차장 및 외부 주차장", "90분 무료 주차"] },
   ],
   transportNote: "당일 교통상황이 혼잡할 수 있으니 대중교통 이용을 권장드립니다.",
@@ -36,8 +37,8 @@ window.WEDDING = {
   contacts: {
     show: true,
     list: [
-      { side: "신랑", name: "정성훈", tel: "010-0000-0000" },
-      { side: "신부", name: "김소영", tel: "010-0000-0000" },
+      { side: "신랑", name: "정성훈", tel: "010-9999-0253" },
+      { side: "신부", name: "김소영", tel: "010-7997-4509" },
     ],
   },
 
@@ -55,7 +56,7 @@ window.WEDDING = {
 
   // ── 사진 ──────────────────────────────────
   photoTone: "color",   // "bw" = 흑백, "color" = 원본 컬러
-  collage: ["images/duo-1.jpg", "images/duo-2.jpg"],   // 혼주 성함 아래 나란히 붙는 사진 2장 (왼쪽, 오른쪽)
+  collage: ["images/duo-2.jpg", "images/duo-1.jpg"],   // 혼주 성함 아래 나란히 붙는 사진 2장 (왼쪽, 오른쪽)
   gallery: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg"],   // 표지·본문에 쓴 사진은 제외
 
   // ── 배경음악 ──────────────────────────────

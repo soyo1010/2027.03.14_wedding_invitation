@@ -91,11 +91,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.modal
 const q = encodeURIComponent(W.venue.mapQuery);
 $('#nav-naver').href = `https://map.naver.com/p/search/${q}`;
 $('#nav-kakao').href = `https://map.kakao.com/link/search/${q}`;
-$('#nav-tmap').href = `https://tmap.life/?q=${q}`;
-$('#nav-tmap').addEventListener('click', (e) => {
-  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); location.href = `tmap://search?name=${q}`; }
-});
-$('#transport').innerHTML = W.transport.map((t) => `<div><dt>${esc(t.label)}</dt><dd>${t.lines.map(esc).join('<br>')}</dd></div>`).join('');
+$('#transport').innerHTML = W.transport.map((t) => `<div><dt>${esc(t.label)}</dt><dd>${t.lines.map(esc).join('<br>')}${t.link ? `<br><a href="${esc(t.link.url)}" target="_blank" rel="noopener">${esc(t.link.text)}</a>` : ''}</dd></div>`).join('');
 
 /* 카카오맵 */
 function loadScript(src) {
@@ -115,12 +111,15 @@ function drawMap() {
   if (W.venue.lat && W.venue.lng) return render(new kakao.maps.LatLng(W.venue.lat, W.venue.lng));
   new kakao.maps.services.Geocoder().addressSearch(W.venue.address, (r, st) => {
     if (st === kakao.maps.services.Status.OK) render(new kakao.maps.LatLng(r[0].y, r[0].x));
+    else mapMsg('주소 위치를 찾지 못했어요. 아래 지도앱 버튼을 이용해 주세요.');
   });
 }
+const mapMsg = (t) => { const p = $('#map .map-ph p'); if (p) p.textContent = t; };
 if (W.kakaoJsKey) {
+  mapMsg('지도를 불러오는 중…');
   loadScript(`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(W.kakaoJsKey)}&autoload=false&libraries=services`)
     .then(() => kakao.maps.load(drawMap))
-    .catch(() => {});
+    .catch(() => mapMsg('지도를 불러오지 못했어요. 아래 지도앱 버튼을 이용해 주세요.'));
 }
 
 /* 연락처 */
@@ -128,7 +127,7 @@ if (W.contacts.show) {
   $('#contacts').innerHTML = W.contacts.list.map((c) => {
     const num = esc(c.tel.replace(/[^0-9]/g, ''));
     return `<div class="person"><p class="side">${esc(c.side === '신랑' ? 'Groom' : 'Bride')}</p><p class="nm">${esc(c.side)} ${esc(c.name)}</p>
-      <div class="acts"><a href="tel:${num}">전화하기</a><a href="sms:${num}">문자하기</a></div></div>`;
+      <div class="acts"><a href="sms:${num}">연락하기</a></div></div>`;
   }).join('');
 } else $('#contacts').remove();
 
@@ -217,12 +216,17 @@ function kakaoShare() {
     buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: pageUrl, webUrl: pageUrl } }],
   });
 }
+// 카카오 SDK는 미리 불러 둠: 클릭 후에 불러오면 브라우저가 카톡 창 열기를 막음
+let kakaoReady = false;
+if (W.kakaoJsKey) {
+  loadScript('https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js')
+    .then(() => { if (!Kakao.isInitialized()) Kakao.init(W.kakaoJsKey); kakaoReady = true; })
+    .catch(() => {});
+}
 $('#share-kakao').addEventListener('click', () => {
   if (!W.kakaoJsKey) { toast('카카오 JavaScript 키 등록 후 사용할 수 있어요'); return; }
-  if (window.Kakao && Kakao.Share) { kakaoShare(); return; }
-  loadScript('https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js')
-    .then(() => { if (!Kakao.isInitialized()) Kakao.init(W.kakaoJsKey); kakaoShare(); })
-    .catch(() => toast('카카오 SDK를 불러오지 못했어요'));
+  if (!kakaoReady) { toast('카카오톡 공유를 준비 중이에요. 잠시 후 다시 눌러주세요'); return; }
+  try { kakaoShare(); } catch (err) { toast('카카오톡 공유 오류: ' + (err && err.message ? err.message : '알 수 없음')); }
 });
 
 /* 배경음악 */

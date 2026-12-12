@@ -66,7 +66,7 @@ h2.script{font-size:46px;line-height:1;margin:0;color:var(--ink)}
 .family strong{font-size:18px;font-weight:700;letter-spacing:.12em}
 
 /* 나란히 붙은 사진 2장 */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 4px}
+.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:end;gap:4px;margin:0 0 4px}
 .duo img{width:100%;aspect-ratio:2/3;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 
 /* ③ 달력 */
@@ -100,11 +100,11 @@ h2.script{font-size:46px;line-height:1;margin:0;color:var(--ink)}
 .venue small{font:300 13px var(--kr);color:var(--sub)}
 .addr{font-size:13.5px;color:#5c5852;margin:0 0 26px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 .copy{border:0;border-bottom:1px solid var(--ink);background:none;font-size:12px;padding:0 0 1px;min-height:28px}
-.map{height:260px;margin:0 -32px;background:#e9e5de;position:relative;filter:grayscale(1) contrast(.95)}
+.map{height:260px;margin:0 -32px;background:#e9e5de;position:relative}
 .map-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#8e8a83;font-size:12.5px;line-height:1.6;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.6) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.6) 47px 48px)}
 .map-ph p{margin:0}
 .pin{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 8px rgba(31,30,28,.12)}
-.navs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 -32px 36px}
+.navs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 -32px 36px}
 .navs a{display:grid;place-items:center;min-height:52px;color:var(--ink);text-decoration:none;font-size:13px}
 .navs a+a{border-left:1px solid var(--line)}
 .trans{margin:0;text-align:left}
@@ -112,6 +112,7 @@ h2.script{font-size:46px;line-height:1;margin:0;color:var(--ink)}
 .trans div:last-child{border-bottom:1px solid var(--line)}
 .trans dt{font:400 13.5px/1.85 var(--myeong);color:var(--sub)}
 .trans dd{margin:0;font-size:13.5px;color:#3e3b36}
+.trans dd a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--green);font-weight:500;text-decoration:none;border-bottom:1px solid var(--green);min-height:32px}
 .note{font-size:12px;color:#a9a49c;text-align:left;margin:14px 0 0}
 
 /* ⑥ 참석 · 연락 */
