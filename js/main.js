@@ -229,26 +229,29 @@ $('#share-kakao').addEventListener('click', () => {
 if (W.bgm) {
   const btn = $('#bgm'), audio = $('#bgm-audio');
   let wanted = false;
-  audio.src = W.bgm; audio.volume = 0.5; audio.loop = !!W.bgmLoop;
-  audio.addEventListener('ended', () => { wanted = false; setUi(false); });
+  audio.src = W.bgm; audio.preload = 'auto';
+  audio.volume = W.bgmVolume ?? 0.6; audio.loop = !!W.bgmLoop;
   btn.hidden = false;
   const setUi = (on) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기'); };
-  const play = () => audio.play().then(() => { wanted = true; setUi(true); }).catch(() => setUi(false));
+  const play = () => audio.play().then(() => { wanted = true; setUi(true); return true; }).catch(() => { setUi(false); return false; });
   const stop = () => { wanted = false; audio.pause(); setUi(false); };
+  audio.addEventListener('ended', () => { wanted = false; setUi(false); });
   audio.addEventListener('error', () => { btn.hidden = true; });
   btn.addEventListener('click', (e) => { e.stopPropagation(); audio.paused ? play() : stop(); });
   if (W.bgmAutoStart) {
-    // 휴대폰은 자동재생을 막기 때문에, 하객의 첫 터치 때 한 번만 재생을 시도
+    // 1) 페이지가 열리자마자 재생 시도 (카톡 인앱 브라우저·안드로이드 일부는 허용)
+    // 2) 브라우저가 막으면, 하객의 첫 터치·클릭 때 바로 재생
     const first = (e) => {
-      if (e.target.closest('#bgm')) return;
-      ['click', 'touchend'].forEach((t) => document.removeEventListener(t, first, true));
-      if (audio.paused) play();
+      if (e.target.closest && e.target.closest('#bgm')) return;
+      ['pointerdown', 'touchend', 'click', 'keydown'].forEach((t) => document.removeEventListener(t, first, true));
+      if (audio.paused && !wanted) play();
     };
-    ['click', 'touchend'].forEach((t) => document.addEventListener(t, first, true));
+    play().then((ok) => {
+      if (!ok) ['pointerdown', 'touchend', 'click', 'keydown'].forEach((t) => document.addEventListener(t, first, true));
+    });
   }
-  // 다른 앱으로 나가면 멈추고, 돌아오면 다시 재생
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) audio.pause(); else if (wanted) audio.play().catch(() => {});
+    if (document.hidden) audio.pause(); else if (wanted && !audio.ended) audio.play().catch(() => {});
   });
 }
 

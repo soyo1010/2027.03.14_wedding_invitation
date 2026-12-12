@@ -65,12 +65,9 @@ h2.script{font-size:46px;line-height:1;margin:0;color:var(--ink)}
 .family em{font-style:normal;font-size:12px;color:var(--sub);margin-right:12px;font-family:var(--kr)}
 .family strong{font-size:18px;font-weight:700;letter-spacing:.12em}
 
-/* 콜라주 */
-.collage{position:relative;height:540px;margin:0 0 20px}
-.collage figure{position:absolute;margin:0}
-.collage img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05)}
-.c1{left:0;top:0;width:68%;height:420px}
-.c2{right:24px;bottom:0;width:46%;height:300px;border:6px solid var(--paper)}
+/* 나란히 붙은 사진 2장 */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 4px}
+.duo img{width:100%;aspect-ratio:2/3;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 
 /* ③ 달력 */
 .cal{background:var(--white)}

@@ -55,22 +55,23 @@ window.WEDDING = {
 
   // ── 사진 ──────────────────────────────────
   photoTone: "color",   // "bw" = 흑백, "color" = 원본 컬러
-  collage: ["images/gallery/03.jpg", "images/gallery/06.jpg"],   // 인사말 아래 사진 2장 (큰 사진, 작은 사진)
-  gallery: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg"],
+  collage: ["images/duo-1.jpg", "images/duo-2.jpg"],   // 혼주 성함 아래 나란히 붙는 사진 2장 (왼쪽, 오른쪽)
+  gallery: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg"],   // 표지·본문에 쓴 사진은 제외
 
   // ── 배경음악 ──────────────────────────────
   // audio 폴더에 mp3를 넣고 파일명을 적으세요. 비워두면 음악 버튼이 숨겨집니다.
   bgm: "audio/bgm.mp3",
   bgmLoop: false,      // true = 반복 재생, false = 한 번만 재생 후 종료
-  bgmAutoStart: true,   // 하객이 화면을 처음 터치하면 음악 시작 (휴대폰은 자동재생이 막혀 있음)
+  bgmVolume: 0.6,      // 0~1 (아이폰은 이 값이 무시돼서 음원 자체를 작게 만들어 둠)
+  bgmAutoStart: true,   // 열자마자 재생 시도, 막히면 첫 터치 때 재생
 
   // ── 맺음말 ────────────────────────────────
   closing: "서로의 계절이 되어 준 네 번의 겨울처럼\n앞으로의 모든 계절도\n함께 따뜻하게 걸어가겠습니다.",
 
   // ── 연동 키 ───────────────────────────────
-  sheetApiUrl: "",   // 구글시트 웹앱 URL (비우면 미리보기 모드)
-  kakaoJsKey: "",    // 카카오 JavaScript 키 (공유 + 지도 공용)
-  siteUrl: "",       // 배포 주소 예) https://아이디.github.io/wedding/
+  sheetApiUrl: "https://script.google.com/macros/s/AKfycbwvWdR3gByX2m54zjFv3wMbg8q38xXrvA_syPI904xnPWlmLK7Nb5REiD8Vcfl1LtZb4A/exec",   // 구글시트 웹앱 URL (비우면 미리보기 모드)
+  kakaoJsKey: "8d9d3159c16cff48241932ce5f8d301e",    // 카카오 JavaScript 키 (공유 + 지도 공용)
+  siteUrl: "https://soyo1010.github.io/2027.03.14_wedding_invitation/",
   shareTitle: "성훈 ♥ 소영 결혼합니다",
   shareDesc: "2027년 3월 14일 일요일 오후 1시 20분\n더링크호텔 서울 3층 베일리홀",
 };
