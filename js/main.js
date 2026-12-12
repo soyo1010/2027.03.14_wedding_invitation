@@ -10,6 +10,10 @@ const HEART = '<i class="hrt"></i>';
 
 if (W.photoTone === 'color') document.body.classList.add('tone-color');
 
+/* 사진·음악 주소에 버전 붙이기 (교체 시 config.assetVersion만 올리면 됨) */
+const ver = (u) => `${u}${u.includes('?') ? '&' : '?'}v=${encodeURIComponent(W.assetVersion ?? 1)}`;
+$$('img[data-src]').forEach((im) => { im.src = ver(im.dataset.src); });
+
 /* 텍스트 바인딩 */
 $$('[data-k]').forEach((el) => { el.textContent = get(el.dataset.k) ?? ''; });
 
@@ -42,8 +46,8 @@ const mqItem = `<span>Save the Date ${HEART} 03. 14. 2027 ${HEART} ${esc(W.groom
 $('#mq').innerHTML = mqItem.repeat(6);
 
 /* 사진 콜라주 */
-$('#col-1').src = W.collage[0];
-$('#col-2').src = W.collage[1];
+$('#col-1').src = ver(W.collage[0]);
+$('#col-2').src = ver(W.collage[1]);
 
 /* 달력 (월요일 시작) */
 const y = target.getFullYear(), m = target.getMonth(), day = target.getDate();
@@ -69,7 +73,7 @@ $('#dd-text').innerHTML = n > 0 ? `<b>D-${n}</b>${names}의 결혼식이 ${n}일
   : `<b>D+${-n}</b>${names}, 결혼한 지 ${-n}일째 되는 날입니다.`;
 
 /* 갤러리: 한 장씩 넘기기 + 확대보기 */
-const pics = W.gallery.map((f) => `images/gallery/${f}`);
+const pics = W.gallery.map((f) => ver(`images/gallery/${f}`));
 const slides = $('#slides'), slCount = $('#sl-count'), slProg = $('#sl-prog');
 const pad = (x) => String(x).padStart(2, '0');
 slides.innerHTML = pics.map((src, i) => `<div class="slide"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}" draggable="false" ${i > 1 ? 'loading="lazy"' : ''}></div>`).join('');
@@ -233,7 +237,7 @@ $('#share-kakao').addEventListener('click', () => {
 if (W.bgm) {
   const btn = $('#bgm'), audio = $('#bgm-audio');
   let wanted = false;
-  audio.src = W.bgm; audio.preload = 'auto';
+  audio.src = ver(W.bgm); audio.preload = 'auto';
   audio.volume = W.bgmVolume ?? 0.6; audio.loop = !!W.bgmLoop;
   btn.hidden = false;
   const setUi = (on) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기'); };

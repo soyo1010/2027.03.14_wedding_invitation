@@ -30,3 +30,7 @@ apps-script/Code.gs   구글시트 연동 코드 (구글 Apps Script에 붙여�
 - [ ] 구글시트 웹앱 URL → `sheetApiUrl`
 - [ ] 카카오 JavaScript 키 → `kakaoJsKey`
 - [ ] 예식 종료 후 저장소 Private 전환
+
+## 수정 후 반영이 안 보일 때
+- css·js는 방문할 때마다 최신 파일을 받아오게 되어 있습니다. 다만 GitHub가 index.html을 최대 10분 정도 기억하므로 잠시 기다리세요.
+- 사진·음악을 **같은 파일 이름으로 교체**했다면 `js/config.js`의 `assetVersion` 숫자를 1 올리세요.

@@ -15,14 +15,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Sacramento&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css">
+<!-- 수정한 파일이 바로 보이도록, 방문할 때마다 최신 css/js를 받아옴 -->
+<script>document.write('<link rel="stylesheet" href="css/style.css?v=' + Date.now() + '">')</script>
 </head>
 <body>
 <main class="card">
 
   <!-- ① 커버 -->
   <section class="cover">
-    <img class="cover-img" src="images/cover.jpg" alt="신랑 신부 사진">
+    <img class="cover-img" data-src="images/cover.jpg" alt="신랑 신부 사진">
     <div class="cover-head">
       <p class="cover-date">03 · 14 · 2027</p>
       <h1 class="names"><span data-k="groom.en">Sunghoon</span><br><em>&amp;</em> <span data-k="bride.en">Soyoung</span></h1>
@@ -116,7 +117,7 @@
 
   <!-- ⑨ 맺음 -->
   <section class="end">
-    <img class="end-img" src="images/end.jpg" alt="">
+    <img class="end-img" data-src="images/end.jpg" alt="">
     <div class="end-body">
       <p class="script end-title">Thank you</p>
       <p class="thanks" data-k="closing"></p>
@@ -169,7 +170,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script>document.write('<script src="js/config.js?v=' + Date.now() + '"><\/script>')</script>
+<script>document.write('<script src="js/main.js?v=' + Date.now() + '"><\/script>')</script>
 </body>
 </html>

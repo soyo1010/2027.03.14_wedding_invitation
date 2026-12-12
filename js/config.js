@@ -55,6 +55,8 @@ window.WEDDING = {
   },
 
   // ── 사진 ──────────────────────────────────
+  // 사진·음악을 같은 파일 이름으로 교체했을 때 이 숫자를 1씩 올리면 하객 휴대폰에도 바로 새 파일이 보입니다.
+  assetVersion: 1,
   photoTone: "color",   // "bw" = 흑백, "color" = 원본 컬러
   collage: ["images/duo-2.jpg", "images/duo-1.jpg"],   // 혼주 성함 아래 나란히 붙는 사진 2장 (왼쪽, 오른쪽)
   gallery: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg"],   // 표지·본문에 쓴 사진은 제외
