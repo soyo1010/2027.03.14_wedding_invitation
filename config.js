@@ -68,7 +68,7 @@ window.WEDDING = {
   closing: "서로의 계절이 되어 준 네 번의 겨울처럼\n앞으로의 모든 계절도\n함께 따뜻하게 걸어가겠습니다.",
 
   // ── 연동 키 ───────────────────────────────
-  sheetApiUrl: "",   // 구글시트 웹앱 URL (비우면 미리보기 모드)
+  sheetApiUrl: "https://script.google.com/macros/s/AKfycbwvWdR3gByX2m54zjFv3wMbg8q38xXrvA_syPI904xnPWlmLK7Nb5REiD8Vcfl1LtZb4A/exec",   // 구글시트 웹앱 URL (비우면 미리보기 모드)
   kakaoJsKey: "8d9d3159c16cff48241932ce5f8d301e",    // 카카오 JavaScript 키 (공유 + 지도 공용)
   siteUrl: "https://soyo1010.github.io/2027.03.14_wedding_invitation/",
   shareTitle: "성훈 ♥ 소영 결혼합니다",
