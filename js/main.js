@@ -334,6 +334,25 @@ if (W.petals !== false && !matchMedia('(prefers-reduced-motion: reduce)').matche
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 }
 
+/* 큰 글씨 모드 */
+{
+  const fb = $('#fontbtn'), ft = $('#fontbtn-t'), root = document.documentElement;
+  const sync = () => {
+    const on = root.classList.contains('big');
+    fb.setAttribute('aria-pressed', on);
+    fb.setAttribute('aria-label', on ? '글씨 원래대로' : '글씨 크게 보기');
+    ft.textContent = on ? '작게' : '크게';
+  };
+  fb.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const on = root.classList.toggle('big');
+    try { localStorage.setItem('bigText', on ? '1' : '0'); } catch (_) {}
+    sync();
+    toast(on ? '글씨를 크게 바꿨어요' : '글씨를 원래 크기로 바꿨어요');
+  });
+  sync();
+}
+
 /* 스크롤 페이드인 */
 const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { threshold: 0.12 });
 $$('.fade').forEach((el) => io.observe(el));
