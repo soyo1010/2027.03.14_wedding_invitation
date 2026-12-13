@@ -45,8 +45,8 @@ window.WEDDING = {
   // ── 마음 전하실 곳 (혼주만, 현재 더미 데이터) ──
   accounts: {
     groom: [
-      { rel: "아버지", name: "정동용", bank: "OO은행", number: "000-0000-0000-00", kakaopay: "" },
-      { rel: "어머니", name: "조분자", bank: "OO은행", number: "000-0000-0000-00", kakaopay: "" },
+      { rel: "아버지", name: "정동용", bank: "국민은행", number: "842425-88-116900", kakaopay: "" },
+      { rel: "어머니", name: "조분자", bank: "우리은행", number: "331-154670-02-001", kakaopay: "" },
     ],
     bride: [
       { rel: "아버지", name: "김한수", bank: "국민은행", number: "222002-04-111733", kakaopay: "" },
