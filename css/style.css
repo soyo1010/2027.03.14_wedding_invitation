@@ -88,6 +88,8 @@ h2.script{font-size:46px;line-height:1;margin:0;color:var(--ink)}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background:#e9e5de}
 .slides img{width:100%;aspect-ratio:2/3;object-fit:cover;filter:grayscale(1)}
+.slide.land{background:transparent}
+.slide.land img{object-fit:contain}
 .sl-btn{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:none;color:#fff;font:300 40px/1 var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .sl-btn.prev{left:4px}.sl-btn.next{right:4px}
 .sl-bar{display:flex;align-items:center;gap:16px;margin-top:18px}

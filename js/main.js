@@ -77,6 +77,11 @@ const pics = W.gallery.map((f) => ver(`images/gallery/${f}`));
 const slides = $('#slides'), slCount = $('#sl-count'), slProg = $('#sl-prog');
 const pad = (x) => String(x).padStart(2, '0');
 slides.innerHTML = pics.map((src, i) => `<div class="slide"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}" draggable="false" ${i > 1 ? 'loading="lazy"' : ''}></div>`).join('');
+// 가로 사진은 잘리지 않게 통째로 보여줌
+$$('img', slides).forEach((im) => {
+  const mark = () => { if (im.naturalWidth > im.naturalHeight) im.parentElement.classList.add('land'); };
+  im.complete ? mark() : im.addEventListener('load', mark, { once: true });
+});
 const slIdx = () => Math.round(slides.scrollLeft / slides.clientWidth);
 const slGo = (i) => { i = Math.max(0, Math.min(pics.length - 1, i)); slides.scrollTo({ left: i * slides.clientWidth, behavior: 'smooth' }); };
 function slSync() {
