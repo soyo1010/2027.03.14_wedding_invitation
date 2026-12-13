@@ -50,7 +50,7 @@ window.WEDDING = {
     ],
     bride: [
       { rel: "아버지", name: "김한수", bank: "국민은행", number: "222002-04-111733", kakaopay: "" },
-      { rel: "어머니", name: "신정희", bank: "OO은행", number: "000-0000-0000-00", kakaopay: "" },
+      { rel: "어머니", name: "신정희", bank: "신한은행", number: "110-028-605350", kakaopay: "" },
     ],
   },
 
