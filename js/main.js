@@ -263,6 +263,72 @@ if (W.bgm) {
   });
 }
 
+/* 표지 꽃잎 날림 */
+if (W.petals !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cv = $('#petals'), cover = $('.cover'), ctx = cv.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let w = 0, h = 0, running = false, last = 0, raf = 0;
+  // 꽃잎 모양을 미리 그려 두고 재사용 (가볍게)
+  const sprites = [0, 1, 2].map((k) => {
+    const s = document.createElement('canvas'), S = 48 * DPR;
+    s.width = s.height = S;
+    const g = s.getContext('2d');
+    g.translate(S / 2, S / 2); g.scale(DPR, DPR);
+    g.shadowColor = 'rgba(60,50,40,.24)'; g.shadowBlur = 5; g.shadowOffsetY = 1.5;
+    const grd = g.createLinearGradient(-10, -14, 10, 14);
+    grd.addColorStop(0, '#ffffff'); grd.addColorStop(1, ['#f4efe8', '#f7f1ee', '#efeee9'][k]);
+    g.fillStyle = grd;
+    g.beginPath();
+    const r = [1, 0.85, 1.1][k];
+    g.moveTo(0, -14 * r);
+    g.bezierCurveTo(11 * r, -10 * r, 12 * r, 6 * r, 0, 14 * r);
+    g.bezierCurveTo(-12 * r, 6 * r, -11 * r, -10 * r, 0, -14 * r);
+    g.fill();
+    return s;
+  });
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const make = (top) => ({
+    x: rand(0, w), y: top ? rand(-h, h) : rand(-60, -20),
+    s: rand(0.5, 0.95), vy: rand(22, 48), sway: rand(14, 38), freq: rand(0.6, 1.4),
+    ph: rand(0, Math.PI * 2), rot: rand(0, Math.PI * 2), vr: rand(-1.2, 1.2),
+    tumble: rand(1.2, 2.6), img: sprites[(Math.random() * 3) | 0], o: rand(0.75, 1),
+  });
+  let petals = [];
+  function size() {
+    const r = cover.getBoundingClientRect();
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+    const n = Math.round(Math.min(44, Math.max(22, w / 10)));
+    petals = Array.from({ length: n }, () => make(true));
+  }
+  function frame(t) {
+    const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    for (const p of petals) {
+      p.ph += p.freq * dt; p.rot += p.vr * dt;
+      p.y += p.vy * dt;
+      const x = p.x + Math.sin(p.ph) * p.sway;
+      if (p.y > h + 30) Object.assign(p, make(false));
+      ctx.save();
+      ctx.globalAlpha = p.o;
+      ctx.translate(x, p.y); ctx.rotate(p.rot);
+      ctx.scale(p.s, p.s * (0.35 + 0.65 * Math.abs(Math.cos(p.ph * p.tumble)))); // 뒤집히며 떨어지는 느낌
+      ctx.drawImage(p.img, -24, -24, 48, 48);
+      ctx.restore();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  size();
+  addEventListener('resize', () => { clearTimeout(cv._t); cv._t = setTimeout(size, 150); });
+  // 표지가 화면에 보일 때만 움직임 (배터리 절약)
+  const petalIo = new IntersectionObserver(([en]) => (en.isIntersecting && !document.hidden ? start() : stop()));
+  petalIo.observe(cover);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+}
+
 /* 스크롤 페이드인 */
 const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { threshold: 0.12 });
 $$('.fade').forEach((el) => io.observe(el));
